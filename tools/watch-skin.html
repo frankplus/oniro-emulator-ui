@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0
+  Source of skins/watch. tools/render-skin.mjs shows one part at a time and saves it as a PNG. -->
+<meta charset="utf-8">
+<style>
+  .strap { position: absolute; left: 160px; width: 280px; height: 230px; top: 0;
+    background: linear-gradient(90deg, #0d0f13, #2b3039 14%, #20242b 50%, #2b3039 86%, #0d0f13); }
+  .strap.t { border-radius: 60px 60px 0 0; } .strap.b { top: 630px; border-radius: 0 0 60px 60px; }
+  .lug { position: absolute; width: 58px; height: 130px; background: linear-gradient(90deg, #565d69, #959dab 45%, #4a505b); }
+  .lug.l { left: 132px; } .lug.r { left: 410px; }
+  .lug.u { top: 132px; border-radius: 22px 22px 0 0; } .lug.d { top: 598px; border-radius: 0 0 22px 22px; }
+  /* The hole shows the guest's screen, which is drawn before this part. */
+  #case { left: 46px; top: 176px; width: 508px; height: 508px; border-radius: 50%;
+    background: conic-gradient(from 210deg, #5d6470, #b9c0cc, #6b7280, #8f97a5, #4b515c, #a4acb9, #5d6470);
+    box-shadow: inset 0 0 0 2px #ffffff30, inset 0 0 14px #0009;
+    -webkit-mask: radial-gradient(circle, transparent 232.5px, #000 233.5px); }
+  #case div { position: absolute; left: 13px; top: 13px; width: 482px; height: 482px; border-radius: 50%; background: #14161a; }
+  #case div div { left: 2px; top: 2px; width: 478px; height: 478px; background: #000; box-shadow: inset 0 0 0 1px #3c424c; }
+  #crown { left: 514px; top: 283px; width: 48px; height: 84px; border-radius: 8px 14px 14px 8px; rotate: -20deg;
+    background: linear-gradient(#0009, #0000 28%, #ffffff38 48%, #0000 72%, #0009),
+      repeating-linear-gradient(#a7afbc 0 3px, #474d58 3px 7px) 0 var(--turn, 0px);
+    box-shadow: inset -6px 0 5px #0006; }
+  #back { left: 521px; top: 498px; width: 34px; height: 76px; border-radius: 6px 12px 12px 6px; rotate: 20deg;
+    background: linear-gradient(90deg, #5d6470, #a4acb9 60%, #4b515c); }
+</style>
+<div id="body"><div class="strap t"></div><div class="strap b"></div><div class="lug l u"></div><div class="lug r u"></div><div class="lug l d"></div><div class="lug r d"></div></div>
+<div id="crown"></div><div id="back"></div><div id="case"><div><div></div></div></div>
+<script src="common.js"></script>
+<script>
+const skin = { size: [684, 860], parts: [
+  ['image', 'body', ''], ['crown', 'crown', '7'], ['button back', 'back', '-6 0'],
+  ['screen', 'circle 67 197 466 466', ''], ['image', 'case', ''],
+] };
+addCommon(604, 246, ['close', 'minimize', 'power', 'volume_up', 'volume_down', 'screenshot', 'zoom_in', 'zoom_out'],
+  { crown: 'Crown: scroll or drag to turn, click to press', back: 'Back' });
+</script>

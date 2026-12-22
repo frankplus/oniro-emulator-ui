@@ -1,0 +1,22 @@
+# Drawn from top to bottom. x y w h are in units; images have "scale" pixels per unit.
+size 466 744
+scale 2
+button volume_up key_up.png 382 150 9 52 -3 0
+button volume_down key_down.png 382 208 9 52 -3 0
+button power key_power.png 382 290 9 70 -3 0
+screen rect 18 12 360 720
+frame frame.png 10 4 376 736 90
+toolbar
+image bar.png 406 32 56 548
+icon close icon_close.png 412 36 44 44 0 1
+icon minimize icon_minimize.png 412 81 44 44 0 1
+icon power icon_power.png 412 126 44 44 0 1
+icon volume_up icon_volume_up.png 412 171 44 44 0 1
+icon volume_down icon_volume_down.png 412 216 44 44 0 1
+icon rotate_left icon_rotate_left.png 412 261 44 44 0 1
+icon rotate_right icon_rotate_right.png 412 306 44 44 0 1
+icon screenshot icon_screenshot.png 412 351 44 44 0 1
+icon back icon_back.png 412 396 44 44 0 1
+icon home icon_home.png 412 441 44 44 0 1
+icon zoom_in icon_zoom_in.png 412 486 44 44 0 1
+icon zoom_out icon_zoom_out.png 412 531 44 44 0 1

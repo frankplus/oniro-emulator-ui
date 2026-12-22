@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0
+  Source of skins/phone. The frame stretches between its corners, so everything special must be in the corners
+  (90 units) or run along a whole side. -->
+<meta charset="utf-8">
+<style>
+  /* The screen, 360x720 at 18,12, shows through the hole and is drawn before the frame. */
+  #frame { left: 10px; top: 4px; width: 376px; height: 736px; border-radius: 28px; }
+  #frame div { position: absolute; border-style: solid; }
+  #frame .metal { inset: 0; border-width: 3px; border-radius: 28px; border-color: #767e8c;
+    box-shadow: inset 0 0 0 1px #0006, 0 0 0 0 #000; }
+  #frame .shine { inset: 1px; border-width: 1px; border-radius: 27px; border-color: #b4bbc8; }
+  #frame .bezel { inset: 3px; border-width: 6px; border-radius: 25px; border-color: #08090b; }
+  .key { left: 382px; width: 9px; border-radius: 2px 4px 4px 2px; background: linear-gradient(90deg, #4b515c, #a4acb9 70%, #5d6470); }
+  #key_up { top: 150px; height: 52px; } #key_down { top: 208px; height: 52px; } #key_power { top: 290px; height: 70px; }
+</style>
+<div id="key_up" class="key"></div><div id="key_down" class="key"></div><div id="key_power" class="key"></div>
+<div id="frame"><div class="metal"></div><div class="shine"></div><div class="bezel"></div></div>
+<script src="common.js"></script>
+<script>
+const skin = { size: [466, 744], parts: [
+  ['button volume_up', 'key_up', '-3 0'], ['button volume_down', 'key_down', '-3 0'], ['button power', 'key_power', '-3 0'],
+  ['screen', 'rect 18 12 360 720', ''], ['frame', 'frame', '90'],
+] };
+addCommon(406, 32, ['close', 'minimize', 'power', 'volume_up', 'volume_down', 'rotate_left', 'rotate_right', 'screenshot', 'back', 'home', 'zoom_in', 'zoom_out']);
+</script>
